@@ -1,4 +1,4 @@
-//! Recursive-descent formula evaluator (syntax in SPEC.md).
+//! Recursive-descent formula evaluator (syntax in README.md).
 
 /// Evaluate a formula. `var` resolves names; `len` resolves len(P,Q) or len(curve).
 pub fn eval(

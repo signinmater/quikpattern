@@ -1,4 +1,4 @@
-//! Shared types. Format semantics live in SPEC.md.
+//! Shared types. Format semantics are documented in README.md.
 use kurbo::{BezPath, CubicBez, PathSeg, Point, Vec2};
 use serde::Deserialize;
 use std::collections::BTreeMap;
