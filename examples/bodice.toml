@@ -1,0 +1,89 @@
+# Basic fitted bodice block: front (on fold) and back, waist darts, side bust dart, back shoulder dart.
+# Both pieces are drafted with their centre line at x=0 and the waist at y=0.
+units = "cm"
+measurements = { bust = 92, waist = 72, neck = 37, shoulder = 12.5, back_width = 35, chest_width = 33, back_length = 40, armscye = 21 }
+
+draft = [
+  # --- back ---
+  { id = "B0", at = [0, 0] },                                          # centre back waist
+  { id = "BN", at = [0, "back_length"] },                              # nape
+  { id = "BNS", at = ["neck/5", "back_length + 2"] },                  # neck at shoulder
+  { id = "BS", from = "BNS", angle = 342, dist = "shoulder + 1.5" },   # shoulder tip, 1.5 dart included
+  { id = "BW", at = ["back_width/2 + 1", "back_length - armscye/2"] },
+  { id = "BU", at = ["bust/4 + 1", "back_length - armscye"] },         # underarm
+  { id = "BSW", at = ["waist/4 + 4", 0] },                             # side waist, 3 dart included
+  { id = "bneck", curve = ["BNS", "BN"], angles = [252, 0], handles = [1.8, 4.5] },
+  { id = "barm1", curve = ["BS", "BW"], angles = [252, 90] },
+  { id = "barm2", curve = ["BW", "BU"], angles = [270, 180], handles = [5, 4] },
+  { id = "SD1", along = ["BNS", "BS"], dist = 4.5 },
+  { id = "SD2", along = ["BNS", "BS"], dist = 6 },
+  { id = "SM", along = ["BNS", "BS"], dist = 5.25 },
+  { id = "ST", from = "SM", perp = ["BNS", "BS"], dist = -7 },
+  { id = "D1", at = ["waist/8 - 1", 0] },
+  { id = "D2", at = ["waist/8 + 2", 0] },
+  { id = "DT", at = ["waist/8 + 0.5", "back_length - armscye - 2"] },
+  { id = "BG1", at = [4, 8] },
+  { id = "BG2", at = [4, 28] },
+
+  # --- front ---
+  { id = "F0", at = [0, 0] },                                          # centre front waist
+  { id = "FNS", at = ["neck/5 - 0.2", "back_length + 5"] },
+  { id = "FN", at = [0, "back_length + 5 - (neck/5 + 1)"] },
+  { id = "FS", from = "FNS", angle = 338, dist = "shoulder" },
+  { id = "FW", at = ["chest_width/2", "back_length - armscye/2 + 1"] },
+  { id = "FU", at = ["bust/4 + 1", "back_length - armscye + 3"] },     # raised by the bust dart
+  { id = "FSW", at = ["waist/4 + 4", 0] },
+  { id = "fneck", curve = ["FNS", "FN"], angles = [270, 0], handles = [5, 4.5] },
+  { id = "farm1", curve = ["FS", "FW"], angles = [248, 90] },
+  { id = "farm2", curve = ["FW", "FU"], angles = [270, 180], handles = [6, 5] },
+  # bust dart takes up exactly the extra front side length, so the side seams match
+  { id = "S1", along = ["FU", "FSW"], dist = 5 },
+  { id = "S2", along = ["FU", "FSW"], dist = "5 + len(FU,FSW) - len(BU,BSW)" },
+  { id = "BM", along = ["S1", "S2"], dist = "len(S1,S2)/2" },
+  { id = "BT", from = "BM", perp = ["FU", "FSW"], dist = -11 },        # stops short of the bust point
+  { id = "E1", at = ["waist/8 - 1", 0] },
+  { id = "E2", at = ["waist/8 + 2", 0] },
+  { id = "ET", at = ["waist/8 + 0.5", "back_length - armscye - 4"] },
+  { id = "FG1", at = [4, 8] },
+  { id = "FG2", at = [4, 28] },
+]
+
+[[piece]]
+name = "bodice_front"
+label = "Bodice front"
+cut = "1 on fold"
+path = ["F0", "E1", "E2", "FSW", "S2", "S1", "FU", "farm2", "FW", "farm1", "FS", "FNS", "fneck", "FN"]
+seam = 1.5
+edges = [
+  { from = "FN", to = "F0", seam = 0, fold = true },
+  { from = "FNS", to = "FN", seam = 1 },
+  { from = "FU", to = "FW", seam = 1 },
+  { from = "FW", to = "FS", seam = 1 },
+]
+grain = ["FG1", "FG2"]
+notches = [ { on = "farm2", dist = "len(farm2)/2" } ]
+darts = [ { legs = ["E1", "E2"], apex = "ET" }, { legs = ["S2", "S1"], apex = "BT" } ]
+
+[[piece]]
+name = "bodice_back"
+label = "Bodice back"
+cut = "2"
+path = ["B0", "D1", "D2", "BSW", "BU", "barm2", "BW", "barm1", "BS", "SD2", "SD1", "BNS", "bneck", "BN"]
+seam = 1.5
+edges = [
+  { from = "BN", to = "B0", seam = 2 },   # centre back, zip
+  { from = "BNS", to = "BN", seam = 1 },
+  { from = "BU", to = "BW", seam = 1 },
+  { from = "BW", to = "BS", seam = 1 },
+]
+grain = ["BG1", "BG2"]
+notches = [ { on = "barm2", dist = "len(barm2)/2" }, { on = "barm2", dist = "len(barm2)/2 + 1" } ]
+darts = [ { legs = ["D1", "D2"], apex = "DT" }, { legs = ["SD2", "SD1"], apex = "ST" } ]
+
+[[match]]   # side seam
+a = ["bodice_front/FSW-S2", "bodice_front/S1-FU"]
+b = ["bodice_back/BSW-BU"]
+
+[[match]]   # shoulder
+a = ["bodice_front/FS-FNS"]
+b = ["bodice_back/BS-SD2", "bodice_back/SD1-BNS"]

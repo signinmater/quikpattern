@@ -1,0 +1,66 @@
+# Basic straight skirt block: front (on fold) and back, one waist dart each.
+# Finished half waist = waist/2; half hip = hip/2 + 1 (ease).
+units = "cm"
+measurements = { waist = 72, hip = 96, waist_hip = 20, length = 60 }
+
+draft = [
+  { id = "A", at = [0, 0] },                                   # centre waist
+  { id = "H", from = "A", angle = 270, dist = "waist_hip" },   # centre hip
+  { id = "E", from = "A", angle = 270, dist = "length" },      # centre hem
+
+  # front: waist includes a 2 cm dart
+  { id = "C", from = "A", angle = 0, dist = "waist/4 + 3" },
+  { id = "G", from = "H", angle = 0, dist = "hip/4 + 1" },
+  { id = "F", from = "E", angle = 0, dist = "hip/4 + 1" },
+  { id = "side", curve = ["C", "G"], angles = [270, 90], handles = ["waist_hip/3", "waist_hip/3"] },
+  { id = "D1", along = ["A", "C"], dist = "waist/8" },
+  { id = "D2", along = ["A", "C"], dist = "waist/8 + 2" },
+  { id = "M", along = ["D1", "D2"], dist = 1 },
+  { id = "T", from = "M", angle = 270, dist = 10 },
+
+  # back: waist includes a 3 cm dart; same side shaping as the front, so the seams match
+  { id = "C2", from = "A", angle = 0, dist = "waist/4 + 2" },
+  { id = "G2", from = "H", angle = 0, dist = "hip/4" },
+  { id = "F2", from = "E", angle = 0, dist = "hip/4" },
+  { id = "side2", curve = ["C2", "G2"], angles = [270, 90], handles = ["waist_hip/3", "waist_hip/3"] },
+  { id = "D3", along = ["A", "C2"], dist = "waist/8 - 0.5" },
+  { id = "D4", along = ["A", "C2"], dist = "waist/8 + 2.5" },
+  { id = "M2", along = ["D3", "D4"], dist = 1.5 },
+  { id = "T2", from = "M2", angle = 270, dist = 13 },
+
+  # grainline
+  { id = "P", at = [4, -25] },
+  { id = "Q", at = [4, -50] },
+]
+
+[[piece]]
+name = "skirt_front"
+label = "Skirt front"
+cut = "1 on fold"
+path = ["A", "D1", "D2", "C", "side", "G", "F", "E"]
+seam = 1.5
+edges = [
+  { from = "E", to = "A", seam = 0, fold = true },
+  { from = "F", to = "E", seam = 3 },
+]
+grain = ["P", "Q"]
+notches = [ { on = "side", dist = "len(side)/2" } ]
+darts = [ { legs = ["D1", "D2"], apex = "T" } ]
+
+[[piece]]
+name = "skirt_back"
+label = "Skirt back"
+cut = "2"
+path = ["A", "D3", "D4", "C2", "side2", "G2", "F2", "E"]
+seam = 1.5
+edges = [
+  { from = "E", to = "A", seam = 2 },   # centre back, zip
+  { from = "F2", to = "E", seam = 3 },
+]
+grain = ["P", "Q"]
+notches = [ { on = "side2", dist = "len(side2)/2" } ]
+darts = [ { legs = ["D3", "D4"], apex = "T2" } ]
+
+[[match]]
+a = ["skirt_front/C-G"]
+b = ["skirt_back/C2-G2"]
