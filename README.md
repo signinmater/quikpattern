@@ -4,7 +4,7 @@
 
 **Ultra Light-Weight patterning software designed to be used by AI agents for fast efficient clothing pattern designing and revisions**
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 ![Built with Rust](https://img.shields.io/badge/built_with-Rust-orange.svg)
 
 <img src="docs/bodice.png" alt="Front and back bodice block with seam allowances, darts, grainlines and a 50 mm test square" width="640">
@@ -69,7 +69,7 @@ Point your agent at this repository and say something like:
 
 ## License
 
-[MIT](LICENSE)
+[GPL-3.0](LICENSE), copyright 2026 quikpattern contributors. You may use, change, share and sell quikpattern, but anyone you give it to must also get the source code under the same license. It comes with no warranty.
 
 ---
 
